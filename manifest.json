@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "图集助手 - 网页图片批量下载",
+  "short_name": "图集助手",
+  "version": "1.4.0",
+  "description": "自动滚动扫描网页图片，相似图去重，逐张选择文件夹下载、中文诊断日志、ZIP 自动分包及失败恢复。兼容 Microsoft Edge 和 Google Chrome。",
+  "minimum_chrome_version": "102",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads",
+    "storage"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "扫描并批量下载网页图片",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; img-src 'self' data: blob: https: http:;"
+  }
+}

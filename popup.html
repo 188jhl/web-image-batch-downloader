@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图集助手</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="icons/icon48.png" width="36" height="36" alt="">
+      <div>
+        <h1>图集助手</h1>
+        <p id="pageLabel">准备扫描当前页面</p>
+      </div>
+    </div>
+    <button id="scanButton" class="button button-secondary" type="button" title="重新扫描当前页面">重新扫描</button>
+  </header>
+
+  <main>
+    <section class="control-section" aria-label="扫描和下载设置">
+      <details class="settings" open>
+        <summary>扫描与保存设置</summary>
+        <div class="settings-grid">
+          <label class="check-label"><input id="includeCss" type="checkbox" checked> CSS 背景图</label>
+          <label class="check-label"><input id="includeSrcset" type="checkbox" checked> srcset 候选图</label>
+          <label class="check-label"><input id="includePerformance" type="checkbox" checked> 已加载资源记录</label>
+          <label class="check-label"><input id="includeLazy" type="checkbox" checked> 常见懒加载地址</label>
+        </div>
+        <div class="scroll-row">
+          <label>滚动轮次 <input id="scrollRounds" type="number" min="1" max="100" value="20" inputmode="numeric"></label>
+          <label>间隔 <input id="scrollDelay" type="number" min="300" max="10000" step="100" value="900" inputmode="numeric"> ms</label>
+          <label class="check-label"><input id="clickLoadMore" type="checkbox" checked> 点击“显示更多”</label>
+        </div>
+        <div class="scroll-actions">
+          <button id="autoScrollButton" class="button button-secondary" type="button">自动滚动并扫描</button>
+          <button id="stopScrollButton" class="button button-secondary" type="button" hidden>停止滚动</button>
+        </div>
+        <div class="save-location">
+          <div>
+            <span id="savePathHint">逐张下载：点击后选择本机文件夹</span>
+            <small>ZIP 自动分包并保存到浏览器默认下载目录</small>
+          </div>
+          <button id="revealSavedButton" class="text-button" type="button">查看 ZIP 保存位置</button>
+        </div>
+      </details>
+    </section>
+
+    <details id="taskPanel" class="task-panel">
+      <summary>下载任务与恢复 <span id="taskSummary"></span></summary>
+      <div id="taskList" class="task-list"><p class="task-empty">暂无任务记录</p></div>
+    </details>
+
+    <section id="filters" class="filters" aria-label="图片筛选" hidden>
+      <input id="searchInput" class="text-input search-input" type="search" placeholder="搜索文件名、URL 或替代文本">
+      <div class="filter-row">
+        <label>最小宽度 <input id="minWidth" type="number" min="0" max="99999" value="0" inputmode="numeric"> px</label>
+        <label>最小高度 <input id="minHeight" type="number" min="0" max="99999" value="0" inputmode="numeric"> px</label>
+        <label>格式 <select id="formatFilter"><option value="all">全部</option></select></label>
+      </div>
+      <div class="selection-row">
+        <button id="selectFiltered" class="text-button" type="button">选择筛选结果</button>
+        <button id="invertFiltered" class="text-button" type="button">反选筛选结果</button>
+        <button id="clearSelection" class="text-button" type="button">清空选择</button>
+        <button id="dedupButton" class="text-button feature-link" type="button" title="按需读取图片像素，分组相似图片并保留最高分辨率">相似图去重</button>
+      </div>
+    </section>
+
+    <div id="summary" class="summary" aria-live="polite">点击插件图标后会自动扫描</div>
+
+    <section id="emptyState" class="empty-state">
+      <div class="empty-icon" aria-hidden="true">▧</div>
+      <h2>扫描当前网页中的图片</h2>
+      <p>普通图片、srcset、CSS 背景图和已加载资源会汇总到这里。</p>
+    </section>
+
+    <section id="imageGrid" class="image-grid" aria-label="扫描到的图片"></section>
+    <button id="loadMoreButton" class="button button-secondary load-more" type="button" hidden>显示更多</button>
+
+    <section id="errorDetails" class="error-details" hidden>
+      <strong>部分操作未完成</strong>
+      <ul id="errorList"></ul>
+    </section>
+  </main>
+
+  <footer class="action-bar">
+    <div>
+      <strong id="selectedCount">已选 0 张</strong>
+      <p id="actionHint">逐张下载可选文件夹；ZIP 自动分包</p>
+    </div>
+    <div class="action-buttons">
+      <button id="downloadButton" class="button button-secondary" type="button" disabled>选择文件夹下载</button>
+      <button id="zipButton" class="button button-primary" type="button" title="每包最多 50 张或 100MB，自动分包到默认下载目录" disabled>ZIP 自动分包</button>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="utils.js"></script>
+  <script src="scanner.js"></script>
+  <script src="scroll.js"></script>
+  <script src="similarity.js"></script>
+  <script src="zip.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
